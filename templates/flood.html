@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mumbai Flood Monitoring | Smart City AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(circle at top right, #123653, transparent 35%),
+        #080f1d;
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
+    padding: 45px 5%;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1700px;
+    width: 100%;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 49px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 16px;
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.live-status {
+    padding: 13px 18px;
+    border-radius: 30px;
+    background: #102b40;
+    border: 1px solid #285078;
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10243c, #123d5c);
+    border: 1px solid #285078;
+    border-radius: 22px;
+    padding: 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #b2c5d9;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-icon {
+    font-size: 85px;
+}
+
+.refresh-btn {
+    margin-top: 22px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.refresh-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #0284c755;
+}
+
+.section-heading {
+    margin: 40px 0 22px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: linear-gradient(145deg, #172941, #101b2e);
+    border: 1px solid #263b56;
+    border-radius: 19px;
+    padding: 28px;
+    transition: 0.3s;
+    min-height: 340px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 30px #0ea5e922;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.location-icon {
+    width: 52px;
+    height: 52px;
+    background: #203c5a;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.location-tag {
+    background: #12304a;
+    border: 1px solid #285078;
+    color: #7dd3fc;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.rain-value {
+    font-size: 39px;
+    font-weight: 800;
+    color: #38bdf8;
+    margin-bottom: 5px;
+}
+
+.rain-label {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.metrics {
+    border-top: 1px solid #293e58;
+    padding-top: 18px;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #a8bad0;
+}
+
+.metric-row strong {
+    color: #f1f5f9;
+    text-align: right;
+}
+
+.forecast {
+    margin-top: 20px;
+    padding: 17px;
+    background: #10243a;
+    border: 1px solid #24415e;
+    border-radius: 12px;
+}
+
+.forecast h3 {
+    color: #7dd3fc;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.forecast-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    margin-top: 12px;
+    color: #a8bad0;
+}
+
+.forecast-row strong {
+    color: white;
+}
+
+.error-card {
+    border-color: #713c48;
+}
+
+.error {
+    color: #fda4af;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.warning {
+    background: #302719;
+    border: 1px solid #70532b;
+    color: #facc15;
+    padding: 20px;
+    border-radius: 13px;
+    margin-top: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.api-warning {
+    background: #2a1b20;
+    border: 1px solid #713c48;
+    color: #fda4af;
+    padding: 20px;
+    border-radius: 13px;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+.api-warning p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.source {
+    margin-top: 22px;
+    color: #647b94;
+    font-size: 12px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 35px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.back:hover {
+    color: #7dd3fc;
+}
+
+footer {
+    margin-top: 45px;
+    padding-top: 22px;
+    border-top: 1px solid #263b56;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #647b94;
+    font-size: 12px;
+}
+
+@media(max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 25px 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">SMART CITY COMMAND CENTER / ENVIRONMENT</p>
+            <h1>🌧️ Mumbai Flood Monitoring</h1>
+            <p class="subtitle">Weather-based rainfall and flood-risk indicators across Mumbai locations</p>
+        </div>
+
+        <div class="live-status">🌐 WEATHER API CONNECTED</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">WEATHER INTELLIGENCE SYSTEM</p>
+            <h2>Monitor Rainfall Conditions</h2>
+            <p>Track rainfall, precipitation, temperature, humidity and upcoming rain forecasts across monitored locations.</p>
+
+            <button class="refresh-btn" onclick="location.reload()">
+                ↻ Refresh Weather Data
+            </button>
+        </div>
+
+        <div class="hero-icon">🌧️</div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Location-wise Weather Conditions</h2>
+            <p>Current weather observations and next 6 hours forecast</p>
+        </div>
+
+        <div class="grid">
+
+            {% for item in locations %}
+
+            <div class="card">
+
+                <div class="card-top">
+                    <div class="location-icon">📍</div>
+                    <span class="location-tag">WEATHER MONITOR</span>
+                </div>
+
+                <h2>{{ item.name }}</h2>
+
+                {% if item.error %}
+
+                    <div class="error-card">
+                        <p class="error">⚠ API Error: {{ item.error }}</p>
+                    </div>
+
+                {% else %}
+
+                    <div class="rain-value">
+                        {{ item.rain if item.rain is not none else "N/A" }}
+                        <span style="font-size:17px;">mm</span>
+                    </div>
+
+                    <p class="rain-label">Current Rainfall</p>
+
+                    <div class="metrics">
+
+                        <div class="metric-row">
+                            <span>Precipitation</span>
+                            <strong>{{ item.precipitation if item.precipitation is not none else "N/A" }} mm</strong>
+                        </div>
+
+                        <div class="metric-row">
+                            <span>Temperature</span>
+                            <strong>{{ item.temperature if item.temperature is not none else "N/A" }} °C</strong>
+                        </div>
+
+                        <div class="metric-row">
+                            <span>Humidity</span>
+                            <strong>{{ item.humidity if item.humidity is not none else "N/A" }}%</strong>
+                        </div>
+
+                        <div class="metric-row">
+                            <span>Wind Speed</span>
+                            <strong>{{ item.wind if item.wind is not none else "N/A" }} km/h</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="forecast">
+                        <h3>⏱ Next 6 Hours Forecast</h3>
+
+                        <div class="forecast-row">
+                            <span>Forecast Rain</span>
+                            <strong>{{ item.forecast_rain if item.forecast_rain is not none else "N/A" }} mm</strong>
+                        </div>
+
+                        <div class="forecast-row">
+                            <span>Rain Probability</span>
+                            <strong>{{ item.rain_probability if item.rain_probability is not none else "N/A" }}%</strong>
+                        </div>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    {% if errors %}
+    <div class="api-warning">
+        <strong>⚠ API Warnings</strong>
+
+        {% for error in errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="warning">
+        <strong>⚠ Important Data Note</strong><br>
+        These are weather-based indicators, not confirmed flood predictions or direct BMC flood sensor readings. Actual local flooding may differ.
+    </div>
+
+    <p class="source">Data Source: Open-Meteo Weather Forecast API</p>
+
+    <a class="back" href="/">← Back to Smart City Dashboard</a>
+
+    <footer>
+        <span>SMART CITY AI • MUMBAI</span>
+        <span>FLOOD MONITORING | OPEN-METEO</span>
+    </footer>
+
+</div>
+</body>
+</html>

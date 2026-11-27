@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City AI | Mumbai Command Center</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-city"></i>
+            </div>
+            <div>
+                <h2>SmartCity<span>AI</span></h2>
+                <small>MUMBAI COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link active">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#modules" class="nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>City Modules</span>
+            </a>
+
+            <a href="#overview" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>City Overview</span>
+            </a>
+
+            <a href="/algorithm-comparison" class="nav-link">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Algorithms</span>
+            </a>
+        </nav>
+
+        <div class="nav-label second-label">CITY SERVICES</div>
+
+        <nav class="navigation">
+            <a href="/traffic" class="nav-link">
+                <i class="fa-solid fa-car"></i>
+                <span>Traffic Prediction</span>
+            </a>
+
+            <a href="/traffic-live" class="nav-link">
+                <i class="fa-solid fa-road"></i>
+                <span>Live Traffic</span>
+            </a>
+
+            <a href="/flood" class="nav-link">
+                <i class="fa-solid fa-cloud-showers-heavy"></i>
+                <span>Flood Monitoring</span>
+            </a>
+
+            <a href="/air-quality" class="nav-link">
+                <i class="fa-solid fa-wind"></i>
+                <span>Air Quality</span>
+            </a>
+
+            <a href="/waste" class="nav-link">
+                <i class="fa-solid fa-recycle"></i>
+                <span>Waste Management</span>
+            </a>
+
+            <a href="/complaints" class="nav-link">
+                <i class="fa-solid fa-comments"></i>
+                <span>Citizen Complaints</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="online-indicator"></div>
+            <div>
+                <strong>MUMBAI, INDIA</strong>
+                <small>Urban Intelligence System</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">SMART CITY / COMMAND CENTER</p>
+                <h1>City Dashboard</h1>
+                <p class="subtitle">
+                    Intelligent urban monitoring and management platform
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="pulse-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <div class="location-badge">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Mumbai, India
+                </div>
+            </div>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    INTELLIGENT CITY MANAGEMENT
+                </div>
+
+                <h2>
+                    Building a Smarter,<br>
+                    <span>Safer Mumbai.</span>
+                </h2>
+
+                <p>
+                    Monitor urban infrastructure, analyze city conditions
+                    and explore AI-powered solutions through one intelligent
+                    management platform.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#modules" class="primary-btn">
+                        Explore Modules
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="/algorithm-comparison" class="secondary-btn">
+                        <i class="fa-solid fa-brain"></i>
+                        Explore AI Models
+                    </a>
+                </div>
+
+                <div class="hero-features">
+                    <span><i class="fa-solid fa-circle-check"></i> AI Powered</span>
+                    <span><i class="fa-solid fa-circle-check"></i> API Integrated</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Six City Modules</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+
+                <div class="city-circle">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+                <div class="floating-card floating-one">
+                    <i class="fa-solid fa-car"></i>
+                    <div>
+                        <strong>Traffic AI</strong>
+                        <small>Prediction</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-two">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <div>
+                        <strong>Flood Watch</strong>
+                        <small>Monitoring</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-three">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <strong>Air Quality</strong>
+                        <small>Monitoring</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="dashboard-section" id="overview">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CITY PERFORMANCE</p>
+                    <h2>City Overview</h2>
+                    <p>Explore the intelligent monitoring services</p>
+                </div>
+
+                <div class="section-count">
+                    <i class="fa-solid fa-chart-line"></i>
+                    LIVE PLATFORM MODULES
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <div class="stat-number">01</div>
+                    <p>Traffic Management</p>
+                    <h3>AI Prediction</h3>
+                    <small>Random Forest · XGBoost · LSTM</small>
+                </div>
+
+                <div class="stat-card purple-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-cloud-rain"></i>
+                    </div>
+                    <div class="stat-number">02</div>
+                    <p>Flood Monitoring</p>
+                    <h3>Risk Analysis</h3>
+                    <small>Weather-based monitoring</small>
+                </div>
+
+                <div class="stat-card green-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <div class="stat-number">03</div>
+                    <p>Air Quality</p>
+                    <h3>AQI Monitoring</h3>
+                    <small>Pollution information</small>
+                </div>
+
+                <div class="stat-card orange-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+                    <div class="stat-number">04</div>
+                    <p>Waste Management</p>
+                    <h3>Smart Monitoring</h3>
+                    <small>Waste bin management</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MODULES -->
+        <section class="dashboard-section" id="modules">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">INTELLIGENT CITY SERVICES</p>
+                    <h2>Smart City Modules</h2>
+                    <p>Access and explore the six integrated city services</p>
+                </div>
+
+                <div class="section-count">
+                    06 MODULES
+                </div>
+            </div>
+
+            <div class="module-grid">
+
+                {% for module in modules %}
+
+                <a href="{{ module.route }}" class="module-card">
+
+                    <div class="module-top">
+                        <div class="module-icon">
+                            {% if loop.index == 1 %}
+                                <i class="fa-solid fa-car"></i>
+                            {% elif loop.index == 2 %}
+                                <i class="fa-solid fa-road"></i>
+                            {% elif loop.index == 3 %}
+                                <i class="fa-solid fa-cloud-showers-heavy"></i>
+                            {% elif loop.index == 4 %}
+                                <i class="fa-solid fa-wind"></i>
+                            {% elif loop.index == 5 %}
+                                <i class="fa-solid fa-recycle"></i>
+                            {% else %}
+                                <i class="fa-solid fa-comments"></i>
+                            {% endif %}
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                    </div>
+
+                    <div class="module-number">
+                        MODULE 0{{ loop.index }}
+                    </div>
+
+                    <h3>{{ module.name }}</h3>
+
+                    <p>{{ module.description }}</p>
+
+                    <div class="module-footer">
+                        Explore Module
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- AI SECTION -->
+        <section class="ai-banner">
+
+            <div class="ai-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <div class="ai-text">
+                <p class="eyebrow">MACHINE LEARNING ENGINE</p>
+                <h2>Intelligence Behind Smart Mumbai</h2>
+                <p>
+                    Compare Random Forest, XGBoost and LSTM models
+                    used in the traffic prediction system.
+                </p>
+            </div>
+
+            <a href="/algorithm-comparison" class="ai-button">
+                View Algorithms
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div>
+                <strong>SMART CITY AI <span>MUMBAI</span></strong>
+                <p>Intelligent technology for a smarter urban future.</p>
+            </div>
+
+            <div class="footer-right">
+                MCA MAJOR PROJECT · 2026
+            </div>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Complaints | Smart City AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px;background:#101827;color:white;font-family:Arial}
+.container{max-width:1000px;margin:auto}
+h1{color:#60a5fa}
+.card{background:#1d2a3d;padding:25px;border-radius:14px;margin-top:22px}
+label{display:block;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border-radius:7px;border:1px solid #475569;background:#101827;color:white}
+textarea{height:110px}
+button{margin-top:20px;padding:13px 22px;background:#2563eb;color:white;border:0;border-radius:8px;cursor:pointer}
+a{color:#60a5fa}
+.success{background:#14532d;padding:16px;border-radius:8px;margin-top:18px}
+.complaint{background:#26364d;padding:15px;border-radius:9px;margin-top:12px}
+.muted{color:#aab7c8}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📢 Mumbai Citizen Complaints</h1>
+<p class="muted">Smart City AI – Citizen Grievance Management</p>
+<a href="/">← Back to Home</a>
+
+{% if success %}
+<div class="success">
+<h3>Complaint Submitted Successfully!</h3>
+<p>Complaint ID: <strong>{{ complaint_id }}</strong></p>
+<p>Status: Submitted</p>
+</div>
+{% endif %}
+
+<div class="card">
+<h2>Submit Your Complaint</h2>
+<form method="POST" action="/complaints">
+
+<label>Your Name</label>
+<input type="text" name="name" maxlength="80" required>
+
+<label>Select Mumbai Area</label>
+<select name="area" required>
+<option value="">Choose Area</option>
+{% for area in areas %}
+<option value="{{ area }}">{{ area }}</option>
+{% endfor %}
+</select>
+
+<label>Complaint Category</label>
+<select name="category" required>
+<option value="">Choose Category</option>
+<option>Road Damage</option>
+<option>Garbage Collection</option>
+<option>Water Supply</option>
+<option>Street Light</option>
+<option>Drainage Problem</option>
+<option>Traffic Problem</option>
+<option>Other</option>
+</select>
+
+<label>Complaint Description</label>
+<textarea name="description" maxlength="1000" required placeholder="Describe your problem"></textarea>
+
+<button type="submit">Submit Complaint</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Recent Complaints</h2>
+{% for complaint in complaints %}
+<div class="complaint">
+<strong>{{ complaint.id }}</strong>
+<p>Area: {{ complaint.area }}</p>
+<p>Category: {{ complaint.category }}</p>
+<p>Status: {{ complaint.status }}</p>
+<p class="muted">{{ complaint.date }}</p>
+</div>
+{% else %}
+<p class="muted">No complaints submitted yet.</p>
+{% endfor %}
+</div>
+</div>
+</body>
+</html>

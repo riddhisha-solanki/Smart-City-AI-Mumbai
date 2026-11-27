@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Waste Management</title>
+<style>
+body{margin:0;padding:25px;background:#101827;color:white;font-family:Arial}
+.container{max-width:1100px;margin:auto}
+h1{color:#4ade80}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{background:#1d2a3d;padding:22px;border-radius:14px;border:1px solid #34445b}
+.value{font-size:32px;font-weight:bold;color:#4ade80}
+.status{font-weight:bold}
+button{padding:12px 20px;background:#16a34a;color:white;border:0;border-radius:8px;cursor:pointer}
+a{color:#60a5fa}
+.note{color:#94a3b8;font-size:13px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>♻️ Mumbai Smart Waste Management</h1>
+<p>Smart City AI – Waste Collection Monitoring</p>
+<button onclick="location.reload()">Refresh Dashboard</button>
+<a href="/" style="margin-left:15px">Back to Home</a>
+
+<div class="grid">
+{% for bin in bins %}
+<div class="card">
+<h2>{{ bin.location }}</h2>
+<p>Bin ID: {{ bin.bin_id }}</p>
+<div class="value">{{ bin.fill }}%</div>
+<p>Waste Bin Fill Level</p>
+<p class="status">{{ bin.status }}</p>
+<p>Collection Priority: {{ bin.priority }}</p>
+</div>
+{% endfor %}
+</div>
+
+<p class="note">
+Note: Demonstration sensor data for project testing.
+These are simulated readings, not actual live municipal bin sensors.
+</p>
+</div>
+</body>
+</html>
